@@ -46,9 +46,7 @@ export default function Navbar() {
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 12, zIndex: 60, textDecoration: 'none' }}>
-          <div className="icon-box icon-box-sm">
-            <Sprout style={{ width: 20, height: 20, color: 'var(--accent)' }} />
-          </div>
+          <img src="/images/logo.png" alt="FarmXpert Logo" style={{ width: 36, height: 36, objectFit: 'contain' }} />
           <span className="gradient-text" style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>FarmXpert</span>
         </a>
 
@@ -69,7 +67,7 @@ export default function Navbar() {
           ))}
 
           {/* Theme Toggle */}
-          <button
+          {/* <button
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -85,7 +83,7 @@ export default function Navbar() {
             >
               {isDark ? <Sun style={{ width: 18, height: 18 }} /> : <Moon style={{ width: 18, height: 18 }} />}
             </motion.div>
-          </button>
+          </button> */}
 
           <button className="btn-primary" style={{ marginLeft: 12, padding: '10px 24px', fontSize: '0.85rem' }}>
             Launch Dashboard

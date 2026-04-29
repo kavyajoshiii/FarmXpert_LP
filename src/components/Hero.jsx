@@ -55,9 +55,9 @@ export default function Hero() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.0 }} style={{ display: 'flex', alignItems: 'center', gap: 40, marginTop: 16 }}>
               {[
                 { value: '11+', label: 'AI Agents' },
-                { value: '7-in-1', label: 'Soil Sensor' },
+                { value: 'Low', label: 'Bandwidth Usage' },
                 { value: '25%', label: 'Yield Boost' },
-                { value: '0%', label: 'Internet Needed' },
+                { value: '24/7', label: 'Live Tracking' },
               ].map((stat, i) => (
                 <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <span className="text-accent" style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 700 }}>{stat.value}</span>

@@ -16,15 +16,46 @@ function FarmModel() {
 
       fbx.traverse((child) => {
         if (child.isMesh) {
-          child.material = new THREE.MeshStandardMaterial({
-            map: texture,
-            roughness: 0.5,
-            metalness: 0.1,
-            emissiveMap: texture,
-            emissive: new THREE.Color('#ffffff'),
-            emissiveIntensity: 0.34, // This directly boosts the texture's own colors
-            color: new THREE.Color('#ffffff'),
-          })
+          let targetColor = new THREE.Color('#ffffff')
+          
+          // Try to identify the ground mesh by name
+          const nameLower = child.name.toLowerCase()
+          const isGroundByName = nameLower.includes('ground') || nameLower.includes('plane') || nameLower.includes('base') || nameLower.includes('terrain')
+          
+          // Or identify by bounding box (wide and relatively flat)
+          let isGroundByShape = false
+          if (child.geometry && !isGroundByName) {
+            child.geometry.computeBoundingBox()
+            const box = child.geometry.boundingBox
+            if (box) {
+              const size = new THREE.Vector3()
+              box.getSize(size)
+              if (size.x > 50 && size.z > 50 && size.y < 5) {
+                isGroundByShape = true
+              }
+            }
+          }
+
+          if (isGroundByName || isGroundByShape) {
+            targetColor = new THREE.Color('#4ade80') // Green tint for the ground
+          }
+
+          if (Array.isArray(child.material)) {
+            child.material.forEach(mat => {
+              mat.map = texture
+              mat.color = targetColor
+              mat.needsUpdate = true
+            })
+          } else if (child.material) {
+            child.material.map = texture
+            child.material.color = targetColor
+            child.material.needsUpdate = true
+          } else {
+            child.material = new THREE.MeshStandardMaterial({
+              map: texture,
+              color: targetColor,
+            })
+          }
           child.castShadow = true
           child.receiveShadow = true
         }

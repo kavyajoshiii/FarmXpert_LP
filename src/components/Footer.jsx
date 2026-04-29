@@ -71,17 +71,17 @@ export default function Footer() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Sprout style={{ width: 20, height: 20, color: '#34D399' }} />
+                <img src="/images/logo.png" alt="FarmXpert Logo" style={{ width: 28, height: 28, objectFit: 'contain' }} />
                 <span className="gradient-text" style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700 }}>FarmXpert</span>
               </div>
               <span className="text-faint" style={{ fontSize: '0.75rem' }}>AI-Powered Smart Agriculture Platform</span>
             </div>
             <div className="text-faint" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 16, fontSize: '0.75rem' }}>
-              <span>Team FarmXpert • Led by Neel Sutariya</span>
+              <span>Made by Team FarmXpert</span>
               <span>•</span>
               <span>Gujarat Technological University</span>
               <span>•</span>
-              <span>© 2026 FarmXpert. Built for GDG Solution Challenge.</span>
+              {/* <span>© 2026 FarmXpert. Built for GDG Solution Challenge.</span> */}
             </div>
           </div>
         </div>
